@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: eb08bb050a3692e4e93ba57f0663f946
+guid: 6416928982a8bdd4b8fe50dab37b6628
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4608901566476905878
-    second: Property 1=Variant2_0
+      213: -3332654752316600584
+    second: bigIconPopUp_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,12 +48,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Property 1=Variant2_0
+      name: bigIconPopUp_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1200
-        height: 800
+        width: 70
+        height: 70
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a62176db174e900c0800000000000000
-      internalID: -4608901566476905878
+      spriteID: 8fec621f82800c1d0800000000000000
+      internalID: -3332654752316600584
       vertices: []
       indices: 
       edges: []

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 99fc985c1fddc844984a8a129e54034a
+guid: e1b564d544e4de244a1572ffcf6648a5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4803371626618953921
-    second: Property 1=Default_0
+      213: -7788641296097383597
+    second: phaseFrame_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Property 1=Default_0
+      name: phaseFrame_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1200
-        height: 800
+        width: 28
+        height: 28
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f3fdf2774fef65db0800000000000000
-      internalID: -4803371626618953921
+      spriteID: 35b6d27d10039e390800000000000000
+      internalID: -7788641296097383597
       vertices: []
       indices: 
       edges: []

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cd5896d287b5e584aafa0c2b2e3ee3c0
+guid: 83b8c025ada249b4f989a5e93cd50229
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -385046301964461424
-    second: ButtonCancel_0
+      213: -7360712058262533535
+    second: FramebigIcon_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -53,7 +53,7 @@ TextureImporter:
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ButtonCancel_0
+      name: FramebigIcon_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 234
-        height: 86
+        width: 130
+        height: 130
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 09a945dad6a08aaf0800000000000000
-      internalID: -385046301964461424
+      spriteID: 16ac359b16f79d990800000000000000
+      internalID: -7360712058262533535
       vertices: []
       indices: 
       edges: []
