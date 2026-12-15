@@ -3,17 +3,30 @@ using UnityEngine;
 
 public abstract class Pendulum : MonoBehaviour, IRaycastTarget
 {
+    public const float MinStringLength = 0.2f;
+    public const float MaxStringLength = 2.5f;
+    public const float MinBobMass = 0.1f;
+    public const float MaxBobMass = 5f;
     public const float MinReleaseAngle = 1f;
     public const float MaxReleaseAngle = 60f;
+    public const float MinDamping = 0f;
+    public const float MaxDamping = 0.5f;
 
     [Tooltip("String length L in meters.")]
-    [SerializeField, Min(0.1f)] private float stringLength = 1f;
+    [SerializeField, Range(MinStringLength, MaxStringLength)] private float stringLength = 1f;
+
+    [Tooltip("Bob mass m in kilograms. Does not affect the period for small oscillations.")]
+    [SerializeField, Range(MinBobMass, MaxBobMass)] private float bobMass = 1f;
 
     [Tooltip("Default release angle in degrees. Keep it small (<= 15) for the small-angle case.")]
     [SerializeField, Range(MinReleaseAngle, MaxReleaseAngle)] private float releaseAngle = 10f;
 
     [Tooltip("Damping b in 1/s. 0 = swings forever.")]
-    [SerializeField, Min(0f)] private float damping = 0.05f;
+    [SerializeField, Range(MinDamping, MaxDamping)] private float damping = 0.05f;
+
+    [Header("Visuals (Optional)")]
+    [SerializeField] private Transform stringVisual;
+    [SerializeField] private Transform bobVisual;
 
     [SerializeField] private bool logPeriod = true;
 
@@ -24,14 +37,18 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
     private int stepCount;              // how many fixed steps since release
     private double lastCrossingTime;    // when the bob last passed the bottom going "up"
     private bool wasNegative;           // was the angle negative in the previous step?
+    private Vector3 initialStringScale;
+    private Vector3 initialStringPosition;
+    private Vector3 initialBobPosition;
 
     public bool IsSwinging { get; private set; }
+    public float StringLength { get; private set; }
+    public float BobMass { get; private set; }
     public float ReleaseAngle { get; private set; }
-    public float StringLength => stringLength;
-    public float Damping => damping;
+    public float Damping { get; private set; }
     public double Gravity => Physics.gravity.magnitude;
     public double SimulatedTime => stepCount * (double)Time.fixedDeltaTime;
-    public double TheoreticalPeriod => 2.0 * Math.PI * Math.Sqrt(stringLength / Gravity);
+    public double TheoreticalPeriod => 2.0 * Math.PI * Math.Sqrt(StringLength / Gravity);
     public double MeasuredPeriod { get; private set; }
 
     public event Action<double> PeriodMeasured;
@@ -40,7 +57,11 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
 
     protected virtual void Awake()
     {
-        ReleaseAngle = releaseAngle;
+        CacheInitialVisuals();
+        StringLength = Mathf.Clamp(stringLength, MinStringLength, MaxStringLength);
+        BobMass = Mathf.Clamp(bobMass, MinBobMass, MaxBobMass);
+        ReleaseAngle = Mathf.Clamp(releaseAngle, MinReleaseAngle, MaxReleaseAngle);
+        Damping = Mathf.Clamp(damping, MinDamping, MaxDamping);
         ResetToStart();
     }
 
@@ -69,6 +90,7 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
         wasNegative = false;
 
         transform.localRotation = Quaternion.Euler(ReleaseAngle, 0f, 0f);
+        UpdateStringVisual();
         ResetDone?.Invoke();
     }
 
@@ -81,10 +103,28 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
         Released?.Invoke();
     }
 
+    public void SetStringLength(float meters)
+    {
+        StringLength = Mathf.Clamp(meters, MinStringLength, MaxStringLength);
+        ResetToStart();
+    }
+
+    public void SetBobMass(float kg)
+    {
+        BobMass = Mathf.Clamp(kg, MinBobMass, MaxBobMass);
+        ResetToStart();
+    }
+
     // Changing the angle restarts the experiment from the new angle.
     public void SetReleaseAngle(float degrees)
     {
         ReleaseAngle = Mathf.Clamp(degrees, MinReleaseAngle, MaxReleaseAngle);
+        ResetToStart();
+    }
+
+    public void SetDamping(float value)
+    {
+        Damping = Mathf.Clamp(value, MinDamping, MaxDamping);
         ResetToStart();
     }
 
@@ -123,5 +163,34 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
         }
 
         wasNegative = isNegative;
+    }
+
+    private void CacheInitialVisuals()
+    {
+        if (stringVisual != null)
+        {
+            initialStringScale = stringVisual.localScale;
+            initialStringPosition = stringVisual.localPosition;
+        }
+
+        if (bobVisual != null)
+            initialBobPosition = bobVisual.localPosition;
+    }
+
+    private void UpdateStringVisual()
+    {
+        float lengthRatio = StringLength / Mathf.Max(stringLength, 0.01f);
+
+        if (stringVisual != null)
+        {
+            stringVisual.localScale = new Vector3(
+                initialStringScale.x,
+                initialStringScale.y * lengthRatio,
+                initialStringScale.z);
+            stringVisual.localPosition = initialStringPosition * lengthRatio;
+        }
+
+        if (bobVisual != null)
+            bobVisual.localPosition = initialBobPosition * lengthRatio;
     }
 }
