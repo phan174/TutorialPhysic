@@ -9,13 +9,10 @@ public sealed class PendulumControlPanel : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private Slider massSlider;
-    [SerializeField] private TMP_Text massLabel;
     [SerializeField] private Slider lengthSlider;
-    [SerializeField] private TMP_Text lengthLabel;
     [SerializeField] private Slider angleSlider;
-    [SerializeField] private TMP_Text angleLabel;
     [SerializeField] private Slider dampingSlider;
-    [SerializeField] private TMP_Text dampingLabel;
+    [SerializeField] private TMP_Text infoLabel;
     [SerializeField] private Button releaseButton;
     [SerializeField] private Button resetButton;
 
@@ -75,19 +72,25 @@ public sealed class PendulumControlPanel : MonoBehaviour
 
     private void Refresh()
     {
-        RefreshSlider(massSlider, massLabel, pendulum.BobMass, $"Mass {pendulum.BobMass:F2}kg");
-        RefreshSlider(lengthSlider, lengthLabel, pendulum.StringLength, $"Length {pendulum.StringLength:F2}m");
-        RefreshSlider(angleSlider, angleLabel, pendulum.ReleaseAngle, $"Angle {pendulum.ReleaseAngle:F0}°");
-        RefreshSlider(dampingSlider, dampingLabel, pendulum.Damping, $"Damp {pendulum.Damping:F2}/s");
+        SetSliderValue(massSlider, pendulum.BobMass);
+        SetSliderValue(lengthSlider, pendulum.StringLength);
+        SetSliderValue(angleSlider, pendulum.ReleaseAngle);
+        SetSliderValue(dampingSlider, pendulum.Damping);
+
+        if (infoLabel != null)
+        {
+            infoLabel.text = $"Angle: {pendulum.ReleaseAngle:F0}°\n" +
+                             $"Mass: {pendulum.BobMass:F2} kg\n" +
+                             $"Length: {pendulum.StringLength:F2} m\n" +
+                             $"Damping: {pendulum.Damping:F2} /s";
+        }
     }
 
     private bool HasMissingUiReferences()
     {
-        return massSlider == null || massLabel == null ||
-               lengthSlider == null || lengthLabel == null ||
-               angleSlider == null || angleLabel == null ||
-               dampingSlider == null || dampingLabel == null ||
-               releaseButton == null || resetButton == null;
+        return massSlider == null || lengthSlider == null ||
+               angleSlider == null || dampingSlider == null ||
+               infoLabel == null || releaseButton == null || resetButton == null;
     }
 
     private static void BindSlider(Slider slider, float min, float max, bool wholeNumbers, UnityAction<float> onChanged)
@@ -107,12 +110,9 @@ public sealed class PendulumControlPanel : MonoBehaviour
             slider.onValueChanged.RemoveListener(onChanged);
     }
 
-    private static void RefreshSlider(Slider slider, TMP_Text label, float value, string text)
+    private static void SetSliderValue(Slider slider, float value)
     {
         if (slider != null)
             slider.SetValueWithoutNotify(value);
-
-        if (label != null)
-            label.text = text;
     }
 }

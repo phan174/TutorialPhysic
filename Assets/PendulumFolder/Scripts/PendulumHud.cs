@@ -36,8 +36,7 @@ public sealed class PendulumHud : MonoBehaviour
 
     private void ShowText(string measured)
     {
-        label.text = $"L = {pendulum.StringLength:F2} m  m = {pendulum.BobMass:F2} kg\n" +
-                     $"θ0 = {pendulum.ReleaseAngle:F0}°   b = {pendulum.Damping:F2} /s\n" +
+        label.text = $"L = {pendulum.StringLength:F2} m\n" +
                      $"T (theory) = {pendulum.TheoreticalPeriod:F3} s\n" +
                      $"T (measured) = {measured}";
     }
