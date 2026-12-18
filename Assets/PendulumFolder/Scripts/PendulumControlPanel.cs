@@ -12,7 +12,10 @@ public sealed class PendulumControlPanel : MonoBehaviour
     [SerializeField] private Slider lengthSlider;
     [SerializeField] private Slider angleSlider;
     [SerializeField] private Slider dampingSlider;
-    [SerializeField] private TMP_Text infoLabel;
+    [SerializeField] private TMP_Text massValueLabel;
+    [SerializeField] private TMP_Text lengthValueLabel;
+    [SerializeField] private TMP_Text angleValueLabel;
+    [SerializeField] private TMP_Text dampingValueLabel;
     [SerializeField] private Button releaseButton;
     [SerializeField] private Button resetButton;
 
@@ -77,20 +80,26 @@ public sealed class PendulumControlPanel : MonoBehaviour
         SetSliderValue(angleSlider, pendulum.ReleaseAngle);
         SetSliderValue(dampingSlider, pendulum.Damping);
 
-        if (infoLabel != null)
-        {
-            infoLabel.text = $"Angle: {pendulum.ReleaseAngle:F0}°\n" +
-                             $"Mass: {pendulum.BobMass:F2} kg\n" +
-                             $"Length: {pendulum.StringLength:F2} m\n" +
-                             $"Damping: {pendulum.Damping:F2} /s";
-        }
+        if (massValueLabel != null)
+            massValueLabel.text = pendulum.BobMass.ToString("F0");
+
+        if (lengthValueLabel != null)
+            lengthValueLabel.text = pendulum.StringLength.ToString("F0");
+
+        if (angleValueLabel != null)
+            angleValueLabel.text = pendulum.ReleaseAngle.ToString("F0");
+
+        if (dampingValueLabel != null)
+            dampingValueLabel.text = pendulum.Damping.ToString("F2");
     }
 
     private bool HasMissingUiReferences()
     {
         return massSlider == null || lengthSlider == null ||
                angleSlider == null || dampingSlider == null ||
-               infoLabel == null || releaseButton == null || resetButton == null;
+               massValueLabel == null || lengthValueLabel == null ||
+               angleValueLabel == null || dampingValueLabel == null ||
+               releaseButton == null || resetButton == null;
     }
 
     private static void BindSlider(Slider slider, float min, float max, bool wholeNumbers, UnityAction<float> onChanged)
