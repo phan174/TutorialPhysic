@@ -1,0 +1,209 @@
+fileFormatVersion: 2
+guid: 48d5a8264c5073c4784dace8e070cc8a
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_ABS_Housing_Off_White
+    second: {fileID: 2100000, guid: effa9344b8cc0e94e9a9eee4087839d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Aluminium_Cover_Strip
+    second: {fileID: 2100000, guid: 3c82d35ed431ab14e99aa8a33c49c9b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Ceiling_Grid_White
+    second: {fileID: 2100000, guid: cdea5b69b2189ff4d856b0521236349c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Ceiling_Metal_Pan_White
+    second: {fileID: 2100000, guid: 2264850037e6e0a4b84b27bb2312befc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Concrete_Slab_Void
+    second: {fileID: 2100000, guid: def125e00e2349c42ac124838afb453b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Crash_Rail_Grey
+    second: {fileID: 2100000, guid: f25bfafb967484a4f8d1aff62e804d16, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Crash_Rail_Orange_Insert
+    second: {fileID: 2100000, guid: 0fd824845b16d0e409ddd6eb4ef69286, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Gap_Black
+    second: {fileID: 2100000, guid: 7d114b60c80a3654c8e87d7ef23ba431, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Paint_Door_Frame_Slate
+    second: {fileID: 2100000, guid: 485c2cdb17362094aaeb68d35f722a58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Powder_Coat_White
+    second: {fileID: 2100000, guid: b9157e935bfcceb488a598a76e6e474c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Reveal_Painted_White
+    second: {fileID: 2100000, guid: 20d179f5fe337f348bf4f28ee1443172, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Sill_Solid_Surface_White
+    second: {fileID: 2100000, guid: 12cd87d2d1c1faa4aa6721f4910e304f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Skirting_Coved_Dark_Grey
+    second: {fileID: 2100000, guid: c3207a51c906a6242b53164839b418dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Vinyl_Floor_Border_Slate
+    second: {fileID: 2100000, guid: d650f6b96c77dab4d8ef02e8b48f6340, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Vinyl_Floor_Pale_Grey
+    second: {fileID: 2100000, guid: 13ad1d0ef1dcddb4ba0b106a5112f96f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Void_Behind_Door
+    second: {fileID: 2100000, guid: 54aa7e34d221e504f8927e6af752b6b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Wall_Head_Grey
+    second: {fileID: 2100000, guid: 7e96fa7f51d44ab4aacc34c3e448008d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Wall_Panel_Accent_Teal
+    second: {fileID: 2100000, guid: c4f6cbf9bba42b447ace7b5787ba4b51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Wall_Panel_Lower_Light_Grey
+    second: {fileID: 2100000, guid: a9c604e83b02bf24ebcd1afdf74d4d6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_F03_Wall_Panel_Painted_White
+    second: {fileID: 2100000, guid: ee958687e2261e441991a358e79c737c, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 1
+    materialSearch: 2
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 0
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,22 @@
+{
+    "name": "AtlasKits.ResearchFacilityLab",
+    "rootNamespace": "AtlasKits.ResearchFacilityLab",
+    "references": [
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "ATLAS_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}
