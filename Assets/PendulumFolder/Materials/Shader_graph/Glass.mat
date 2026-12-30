@@ -109,7 +109,7 @@ Material:
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
-    - _Distort_Strength: 0.048
+    - _Distort_Strength: 0.087
     - _DstBlend: 10
     - _DstBlendAlpha: 10
     - _EnvironmentReflections: 1
@@ -118,14 +118,14 @@ Material:
     - _GlossyReflections: 0
     - _Metallic: 1
     - _Noise_scale: 21
-    - _Normal_Strength: 0.042
+    - _Normal_Strength: 0.07
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Reflection_Strength: 0.45
-    - _Smoothness: 0.037
+    - _Reflection_Strength: 0
+    - _Smoothness: 0.128
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1

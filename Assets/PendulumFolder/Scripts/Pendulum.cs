@@ -125,12 +125,36 @@ public abstract class Pendulum : MonoBehaviour
         if (bob == null)
             return;
 
+        if (snappedBob == bob)
+            return;
+
+        if (snappedBob != null)
+        {
+            snappedBob.UnsnapRequested -= OnSnappedBobUnsnapRequested;
+            snappedBob.Unsnap();
+        }
+
         snappedBob = bob;
+        bob.UnsnapRequested += OnSnappedBobUnsnapRequested;
 
         if (bobVisual != null)
             bobVisual.gameObject.SetActive(false);
 
         SetBobMass(bob.Rigidbody.mass);
+    }
+
+    private void OnSnappedBobUnsnapRequested(Grabbable bob)
+    {
+        if (snappedBob != bob)
+            return;
+
+        snappedBob.UnsnapRequested -= OnSnappedBobUnsnapRequested;
+        snappedBob = null;
+
+        if (bobVisual != null)
+            bobVisual.gameObject.SetActive(true);
+
+        SetBobMass(bobMass);
     }
 
     // Changing the angle restarts the experiment from the new angle.

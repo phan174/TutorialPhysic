@@ -112,7 +112,9 @@ public class RaycastSystem : MonoBehaviour
         }
         CurrentHit = hit;
 
-        IRaycastTarget newTarget = HasHit ? hit.collider.GetComponentInParent<IRaycastTarget>() : null;
+        IRaycastTarget newTarget = HasHit
+            ? hit.collider.GetComponent<IRaycastTarget>() ?? hit.collider.GetComponentInParent<IRaycastTarget>()
+            : null;
 
         if (newTarget != currentTarget)
         {
