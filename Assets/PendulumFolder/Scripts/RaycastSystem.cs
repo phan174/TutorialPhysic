@@ -53,6 +53,14 @@ public class RaycastSystem : MonoBehaviour
 
     private void OnAttack(InputValue value) => interactRequested = true;
 
+    private void OnInteract(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            interactRequested = true;
+        }
+    }
+
     private void Update()
     {
         CastRay();
