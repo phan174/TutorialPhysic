@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public abstract class Pendulum : MonoBehaviour, IRaycastTarget
+public abstract class Pendulum : MonoBehaviour
 {
     public const float MinStringLength = 0.2f;
     public const float MaxStringLength = 2.5f;
@@ -40,6 +40,7 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
     private Vector3 initialStringScale;
     private Vector3 initialStringPosition;
     private Vector3 initialBobPosition;
+    private Grabbable snappedBob;
 
     public bool IsSwinging { get; private set; }
     public float StringLength { get; private set; }
@@ -112,7 +113,24 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
     public void SetBobMass(float kg)
     {
         BobMass = Mathf.Clamp(kg, MinBobMass, MaxBobMass);
+
+        if (snappedBob != null)
+            snappedBob.Rigidbody.mass = BobMass;
+
         ResetToStart();
+    }
+
+    public void SetSnappedBob(Grabbable bob)
+    {
+        if (bob == null)
+            return;
+
+        snappedBob = bob;
+
+        if (bobVisual != null)
+            bobVisual.gameObject.SetActive(false);
+
+        SetBobMass(bob.Rigidbody.mass);
     }
 
     // Changing the angle restarts the experiment from the new angle.
@@ -126,18 +144,6 @@ public abstract class Pendulum : MonoBehaviour, IRaycastTarget
     {
         Damping = Mathf.Clamp(value, MinDamping, MaxDamping);
         ResetToStart();
-    }
-
-    public void OnRaycastEnter() { }
-
-    public void OnRaycastExit() { }
-
-    public void OnRaycastInteract(RaycastHit hit, PlayerHand hand)
-    {
-        if (IsSwinging)
-            ResetToStart();
-        else
-            Release();
     }
 
     protected abstract void Step(double dt);

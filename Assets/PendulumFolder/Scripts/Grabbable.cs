@@ -25,6 +25,7 @@ public sealed class Grabbable : MonoBehaviour, IRaycastTarget
 
     public IReadOnlyList<Collider> Colliders => colliders;
     public bool IsHeld => holdPoint != null;
+    public Rigidbody Rigidbody => rb;
 
     private void Awake()
     {
@@ -56,6 +57,8 @@ public sealed class Grabbable : MonoBehaviour, IRaycastTarget
 
     public void OnRaycastInteract(RaycastHit hit, PlayerHand hand) => hand.Grab(this);
 
+    public bool TryHandleHeldItem(PlayerHand hand) => false;
+
     public void OnGrabbed(Transform hand)
     {
         highlighter.Hide();
@@ -74,5 +77,18 @@ public sealed class Grabbable : MonoBehaviour, IRaycastTarget
         holdPoint = null;
         rb.useGravity = usedGravity;
         rb.interpolation = previousInterpolation;
+    }
+
+    public void OnSnapped(Transform socket)
+    {
+        holdPoint = null;
+        rb.useGravity = false;
+        rb.isKinematic = true;
+        rb.interpolation = RigidbodyInterpolation.None;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        transform.SetParent(socket, false);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
     }
 }

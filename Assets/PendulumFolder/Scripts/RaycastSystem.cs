@@ -7,6 +7,7 @@ public interface IRaycastTarget
     void OnRaycastEnter();              
     void OnRaycastExit();                
     void OnRaycastInteract(RaycastHit hit, PlayerHand hand);
+    bool TryHandleHeldItem(PlayerHand hand);
 }
 
 [RequireComponent(typeof(PlayerHand))]
@@ -69,9 +70,11 @@ public class RaycastSystem : MonoBehaviour
         {
             if (hand.IsHolding)
             {
-                // While holding something, a click always means "put it down".
-                Debug.Log($"Click: dropped {hand.Held.name}");
-                hand.Drop();
+                bool handled = HasHit && currentTarget != null &&
+                    currentTarget.TryHandleHeldItem(hand);
+
+                if (!handled)
+                    hand.Drop();
             }
             else if (HasHit)
             {

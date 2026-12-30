@@ -52,6 +52,18 @@ public sealed class PlayerHand : MonoBehaviour
         Held = null;
     }
 
+    public Grabbable TakeHeld()
+    {
+        if (!IsHolding)
+            return null;
+
+        Grabbable item = Held;
+        IgnorePlayerCollision(false);
+        item.OnReleased();
+        Held = null;
+        return item;
+    }
+
     private void IgnorePlayerCollision(bool ignore)
     {
         foreach (Collider itemCollider in Held.Colliders)

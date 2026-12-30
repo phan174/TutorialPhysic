@@ -31,6 +31,8 @@ public sealed class DoorInteraction : MonoBehaviour, IRaycastTarget
         ToggleDoor();
     }
 
+    public bool TryHandleHeldItem(PlayerHand hand) => false;
+
     private void ToggleDoor()
     {
         if (doorCoroutine != null)
